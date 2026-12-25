@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ANARINA FASHION - Dev assets</title>
+  <link rel="stylesheet" href="../assets/brand.css" />
+  <link rel="icon" href="logos/favicon/favicon-32.png" />
+  <style>
+    body { padding: 40px 0 72px; }
+    .wrap { width: min(1180px, calc(100% - 40px)); margin: 0 auto; }
+    h1 { font-size: clamp(40px, 6vw, 68px); margin: 0 0 8px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 14px; }
+    .card {
+      background: #0e0d0b;
+      color: #f8f5ee;
+      border-radius: 18px;
+      padding: 16px;
+      min-height: 150px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .card.light { background: #fffdf8; color: #0e0d0b; border: 1px solid rgba(197,161,90,.35); }
+    .card img { width: 64px; height: 64px; object-fit: contain; margin: 0 auto; }
+    .card.logo img { width: 100%; height: 110px; }
+    .card span { font-size: 12px; letter-spacing: .08em; text-align: center; }
+    section { margin-top: 42px; }
+    .note { max-width: 720px; }
+    a { color: var(--old-gold); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <p class="kicker">Developer handoff</p>
+    <h1>Assets para desenvolvimento</h1>
+    <p class="note muted">Logos exatamente iguais ao manual, em PNG de alta resolução com fundo transparente. Ícones e figuras em SVG. Fotos apenas como referência.</p>
+    <p><a href="HANDOFF.md">Ler o guia de exportação</a> · <a href="../index.html">Voltar ao brand board</a></p>
+
+    <section>
+      <p class="kicker">Logos</p>
+      <div class="grid">
+        <article class="card light logo"><img src="logos/png/logo-primary.png" alt="Logo principal" /><span>logo-primary.png</span></article>
+        <article class="card logo"><img src="logos/png/logo-primary-on-dark.png" alt="Logo principal clara" /><span>logo-primary-on-dark.png</span></article>
+        <article class="card light logo"><img src="logos/png/logo-reduced-on-light.png" alt="Logo reduzida" /><span>logo-reduced-on-light.png</span></article>
+        <article class="card logo"><img src="logos/png/logo-reduced-on-dark.png" alt="Logo reduzida clara" /><span>logo-reduced-on-dark.png</span></article>
+        <article class="card light logo"><img src="logos/png/logo-submark.png" alt="Submarca" /><span>logo-submark.png</span></article>
+        <article class="card logo"><img src="logos/png/logo-submark-on-dark.png" alt="Submarca clara" /><span>logo-submark-on-dark.png</span></article>
+        <article class="card light logo"><img src="logos/png/logo-c02-boutique.png" alt="Conceito 02" /><span>logo-c02-boutique.png</span></article>
+        <article class="card light logo"><img src="logos/png/logo-c03-monogram.png" alt="Conceito 03" /><span>logo-c03-monogram.png</span></article>
+        <article class="card light logo"><img src="logos/png/logo-c05-monoline.png" alt="Conceito 05" /><span>logo-c05-monoline.png</span></article>
+        <article class="card light"><img src="logos/favicon/favicon-192.png" alt="Favicon" /><span>favicon-192.png</span></article>
+      </div>
+    </section>
+
+    <section>
+      <p class="kicker">Ícones SVG</p>
+      <div class="grid">
+        <article class="card"><img src="icons/svg/style-salsa.svg" alt="" /><span>style-salsa.svg</span></article>
+        <article class="card"><img src="icons/svg/style-bachata.svg" alt="" /><span>style-bachata.svg</span></article>
+        <article class="card"><img src="icons/svg/style-kizomba.svg" alt="" /><span>style-kizomba.svg</span></article>
+        <article class="card"><img src="icons/svg/style-tango.svg" alt="" /><span>style-tango.svg</span></article>
+        <article class="card"><img src="icons/svg/style-belly.svg" alt="" /><span>style-belly.svg</span></article>
+        <article class="card"><img src="icons/svg/whatsapp.svg" alt="" /><span>whatsapp.svg</span></article>
+        <article class="card light"><img src="icons/svg/whatsapp-dark.svg" alt="" /><span>whatsapp-dark.svg</span></article>
+        <article class="card"><img src="icons/svg/mannequin.svg" alt="" /><span>mannequin.svg</span></article>
+        <article class="card"><img src="icons/svg/sparkle.svg" alt="" /><span>sparkle.svg</span></article>
+        <article class="card"><img src="icons/svg/arrow-right.svg" alt="" /><span>arrow-right.svg</span></article>
+      </div>
+    </section>
+
+    <section>
+      <p class="kicker">Figuras SVG</p>
+      <div class="grid">
+        <article class="card"><img src="figures/svg/sun.svg" alt="" /><span>sun.svg</span></article>
+        <article class="card"><img src="figures/svg/water.svg" alt="" /><span>water.svg</span></article>
+        <article class="card"><img src="figures/svg/flame.svg" alt="" /><span>flame.svg</span></article>
+        <article class="card"><img src="figures/svg/rosette.svg" alt="" /><span>rosette.svg</span></article>
+        <article class="card"><img src="figures/svg/sparkle-divider.svg" alt="" /><span>sparkle-divider.svg</span></article>
+      </div>
+    </section>
+
+    <section>
+      <p class="kicker">Fotografia de referência</p>
+      <p class="note muted">Fotos das coleções oriental e latina. O hero continua como referência do manual.</p>
+      <div class="grid">
+        <article class="card logo"><img src="photography/reference/hero-dancer-reference.png" alt="Hero de referência" /><span>hero-dancer-reference.png</span></article>
+        <article class="card logo"><img src="photography/collections/orientais/oriental-03.png" alt="Coleção oriental" /><span>oriental-03.png</span></article>
+        <article class="card logo"><img src="photography/collections/orientais/oriental-04.png" alt="Coleção oriental" /><span>oriental-04.png</span></article>
+        <article class="card logo"><img src="photography/collections/orientais/oriental-05.png" alt="Coleção oriental" /><span>oriental-05.png</span></article>
+        <article class="card logo"><img src="photography/collections/orientais/oriental-06.png" alt="Coleção oriental" /><span>oriental-06.png</span></article>
+        <article class="card logo"><img src="photography/collections/orientais/oriental-07.png" alt="Coleção oriental" /><span>oriental-07.png</span></article>
+        <article class="card logo"><img src="photography/collections/orientais/oriental-08.png" alt="Coleção oriental" /><span>oriental-08.png</span></article>
+        <article class="card logo"><img src="photography/collections/orientais/oriental-09.png" alt="Coleção oriental" /><span>oriental-09.png</span></article>
+        <article class="card logo"><img src="photography/collections/orientais/oriental-10.png" alt="Coleção oriental" /><span>oriental-10.png</span></article>
+        <article class="card logo"><img src="photography/collections/orientais/oriental-11.png" alt="Coleção oriental" /><span>oriental-11.png</span></article>
+        <article class="card logo"><img src="photography/collections/orientais/oriental-12.png" alt="Coleção oriental" /><span>oriental-12.png</span></article>
+        <article class="card logo"><img src="photography/collections/latina/latina-01.png" alt="Coleção latina" /><span>latina-01.png</span></article>
+        <article class="card logo"><img src="photography/collections/latina/latina-02.png" alt="Peça da coleção latina" /><span>latina-02.png</span></article>
+        <article class="card logo"><img src="photography/collections/latina/latina-03.jpg" alt="Conjunto da coleção latina" /><span>latina-03.jpg</span></article>
+        <article class="card logo"><img src="photography/collections/latina/latina-04.jpg" alt="Quimono Furiosa de cetim em festa" /><span>latina-04.jpg</span></article>
+        <article class="card logo"><img src="photography/collections/latina/latina-05.png" alt="Quimono Furiosa de cetim, costas" /><span>latina-05.png</span></article>
+        <article class="card logo"><img src="photography/collections/latina/latina-06.png" alt="Quimono Furiosa de cetim, frente" /><span>latina-06.png</span></article>
+        <article class="card logo"><img src="photography/collections/latina/latina-07.jpg" alt="Quimono Furiosa de cetim em festa, corpo inteiro" /><span>latina-07.jpg</span></article>
+        <article class="card logo"><img src="photography/collections/latina/latina-08.png" alt="Quimono Furiosa mate, costas" /><span>latina-08.png</span></article>
+        <article class="card logo"><img src="photography/collections/latina/latina-09.png" alt="Quimono Furiosa mate, frente" /><span>latina-09.png</span></article>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

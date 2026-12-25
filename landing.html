@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ANARINA FASHION - Landing page</title>
+  <link rel="stylesheet" href="assets/brand.css" />
+  <link rel="icon" href="dev-assets/logos/favicon/favicon-32.png" />
+  <link rel="apple-touch-icon" href="dev-assets/logos/favicon/favicon-180.png" />
+  <style>
+    :root {
+      --navy: var(--midnight-blue);
+      --navy-hero: #0f2030;
+      --navy-surface: #14293d;
+      --navy-band: #112335;
+      --gutter: max(20px, calc((100% - 1240px) / 2));
+      --section-space: clamp(48px, 7vw, 88px);
+      --logo-size: clamp(84px, 14svh, 124px);
+      --wave-size: clamp(26px, 5svh, 56px);
+    }
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    .btn { white-space: nowrap; }
+
+    /* Each section is a full-width band; the gutter keeps its content at 1240px. */
+    .section { padding: var(--section-space) var(--gutter); }
+    .section-band { background: var(--navy-band); }
+    .section h2 { margin: 0 0 12px; font-size: clamp(30px, 3.4vw, 44px); line-height: 1.1; }
+    body { background: var(--navy); color: var(--ivory-silk); }
+    .kicker { color: var(--champagne-gold); }
+    .panel .kicker { color: var(--old-gold); }
+    .muted { color: var(--soft-sand); }
+    .panel .muted { color: var(--muted); }
+    .topbar {
+      padding: 16px var(--gutter) 4px;
+      background: var(--ivory-silk);
+      color: var(--deep-black);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .water-line { display: block; width: 100%; height: var(--wave-size); margin-top: -1px; }
+    .water-line .fill { fill: var(--ivory-silk); }
+    .water-line .gold-line {
+      fill: none;
+      stroke: var(--champagne-gold);
+      stroke-width: 2;
+      vector-effect: non-scaling-stroke;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+    .brand img { display: block; width: var(--logo-size); height: var(--logo-size); object-fit: contain; }
+    .menu { display: flex; gap: 18px; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; }
+    .menu a { text-decoration: none; color: var(--deep-black); }
+    .topbar-actions { display: flex; align-items: center; gap: 12px; }
+    .lang {
+      display: inline-flex;
+      border: 1px solid var(--champagne-gold);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .lang button {
+      min-width: 42px;
+      min-height: 36px;
+      border: 0;
+      background: transparent;
+      color: var(--deep-black);
+      font: 600 11px/1 var(--ui);
+      letter-spacing: 0.14em;
+      cursor: pointer;
+    }
+    .lang button[aria-pressed="true"] {
+      background: var(--champagne-gold);
+      color: var(--deep-black);
+    }
+    /* Hero height = what is left of the screen below the header. The artwork is a
+       square as tall as the hero, so the dancer is never cropped. */
+    .hero {
+      position: relative;
+      width: min(1240px, calc(100% - 40px));
+      margin: 12px auto 0;
+      min-height: clamp(400px, calc(100svh - var(--logo-size) - var(--wave-size) - var(--menu-row, 0px) - 52px), min(700px, 52vw));
+      border: 1px solid rgba(197,161,90,0.28);
+      border-radius: 28px;
+      overflow: hidden;
+      display: flex;
+      background: linear-gradient(100deg, var(--navy-surface) 0%, var(--navy-hero) 48%);
+    }
+    .hero-copy {
+      position: relative;
+      z-index: 1;
+      width: 52%;
+      padding: 28px clamp(24px, 4vw, 48px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .hero-copy h1 { font-size: clamp(38px, min(5vw, 9.5svh), 68px); line-height: 0.98; margin: 12px 0; }
+    .hero-copy p { max-width: 440px; color: var(--soft-sand); }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: clamp(12px, 3svh, 28px); }
+    .hero-art {
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      aspect-ratio: 1;
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 22%);
+      mask-image: linear-gradient(90deg, transparent, #000 22%);
+    }
+    .hero-art img.photo { width: 100%; height: 100%; object-fit: cover; }
+    .categories {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .category-card {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      align-items: center;
+      overflow: hidden;
+      border: 1px solid rgba(197,161,90,0.28);
+      border-radius: 24px;
+      background: var(--navy-surface);
+    }
+    .category-carousel,
+    .model-card {
+      position: relative;
+      overflow: hidden;
+      background: #ffffff;
+      aspect-ratio: 3 / 4;
+    }
+    .category-carousel img,
+    .model-card img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center center;
+      background: #ffffff;
+      padding: 18px 16px 28px;
+    }
+    .category-carousel img.is-scene,
+    .model-card img.is-scene {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+      padding: 0;
+      background: transparent;
+    }
+    .carousel-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 36px;
+      height: 36px;
+      border: 1px solid rgba(143,109,50,0.55);
+      border-radius: 50%;
+      background: rgba(248,245,238,0.92);
+      color: #0e0d0b;
+      cursor: pointer;
+      font-size: 20px;
+      line-height: 1;
+    }
+    .carousel-btn.prev { left: 10px; }
+    .carousel-btn.next { right: 10px; }
+    .carousel-dots {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 10px;
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+    }
+    .carousel-dots button {
+      width: 7px;
+      height: 7px;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: rgba(14,13,11,0.22);
+      cursor: pointer;
+    }
+    .carousel-dots button[aria-current="true"] { background: #c5a15a; }
+    .carousel-btn[hidden],
+    .carousel-dots[hidden] { display: none; }
+    .model-card img { cursor: zoom-in; }
+    .photo-modal {
+      width: min(960px, calc(100vw - 32px));
+      height: fit-content;
+      max-width: none;
+      max-height: calc(100dvh - 32px);
+      margin: auto;
+      inset: 0;
+      padding: 0;
+      border: 1px solid rgba(197,161,90,0.45);
+      border-radius: 22px;
+      background: var(--navy-surface);
+      color: var(--ivory-silk);
+      overflow: hidden;
+    }
+    .photo-modal::backdrop { background: rgba(6, 14, 22, 0.86); }
+    .photo-modal-stage {
+      position: relative;
+      width: 100%;
+      height: auto;
+      display: grid;
+      place-items: center;
+      background: #ffffff;
+    }
+    .photo-modal-stage img {
+      display: block;
+      width: auto;
+      height: auto;
+      max-width: 100%;
+      max-height: calc(100dvh - 34px);
+      object-fit: contain;
+    }
+    .photo-modal-stage.is-scene { background: var(--navy-surface); }
+    .photo-modal .carousel-btn { width: 44px; height: 44px; font-size: 24px; }
+    .photo-modal .carousel-btn.prev { left: 16px; }
+    .photo-modal .carousel-btn.next { right: 16px; }
+    .photo-modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      z-index: 2;
+      width: 44px;
+      height: 44px;
+      border: 1px solid rgba(143,109,50,0.55);
+      border-radius: 50%;
+      background: rgba(248,245,238,0.94);
+      color: #0e0d0b;
+      font-size: 26px;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .photo-modal-count {
+      position: absolute;
+      left: 50%;
+      bottom: 16px;
+      transform: translateX(-50%);
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(13,26,38,0.78);
+      color: var(--ivory-silk);
+      font-size: 12px;
+      letter-spacing: 0.12em;
+    }
+    .photo-modal-count[hidden] { display: none; }
+    .model-card {
+      border-radius: 18px;
+      border: 1px solid rgba(197,161,90,0.38);
+      background: #ffffff;
+      box-shadow: 0 16px 36px rgba(0,0,0,0.22);
+    }
+    .category-copy {
+      padding: 22px clamp(18px, 2vw, 28px) 26px;
+    }
+    .category-copy a {
+      display: inline-block;
+      margin-top: 12px;
+      color: var(--champagne-gold);
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+    .gallery-block { margin-top: 24px; }
+    .gallery-block + .gallery-block { margin-top: 44px; }
+    .gallery-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 12px;
+    }
+    .gallery-block h3 {
+      margin: 0;
+      color: var(--champagne-gold);
+      font-weight: 500;
+    }
+    .gallery-rail { --visible: 4; }
+    .gallery-rail-nav { display: flex; gap: 8px; }
+    .gallery-rail-nav[hidden] { display: none; }
+    .rail-btn {
+      width: 36px;
+      height: 36px;
+      border: 1px solid rgba(197,161,90,0.55);
+      border-radius: 50%;
+      background: rgba(248,245,238,0.92);
+      color: #0e0d0b;
+      cursor: pointer;
+      font-size: 20px;
+      line-height: 1;
+    }
+    .rail-btn:disabled { opacity: 0.35; cursor: default; }
+    .gallery-track {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+    }
+    .gallery-track::-webkit-scrollbar { display: none; }
+    .gallery-track .model-card {
+      flex: 0 0 calc((100% - (var(--visible) - 1) * 12px) / var(--visible));
+      scroll-snap-align: start;
+    }
+    .category-copy h2 { margin: 0 0 8px; font-size: clamp(28px, 2.8vw, 40px); }
+    .category-copy p { margin: 0; max-width: 420px; color: var(--soft-sand); }
+    .panel {
+      background: var(--ivory-silk);
+      color: var(--deep-black);
+    }
+    .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+    .step-num {
+      width: 36px; height: 36px; border-radius: 50%;
+      display: grid; place-items: center;
+      border: 1px solid var(--champagne-gold);
+      color: var(--old-gold);
+      margin-bottom: 10px;
+    }
+    .values {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr 1fr 1fr;
+      gap: 24px;
+    }
+    .value { padding: 8px 8px 8px 0; }
+    .quotes { padding-top: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .quotes[hidden] { display: none; }
+    .quote {
+      margin: 0;
+      border-top: 1px solid rgba(197,161,90,0.35);
+      padding-top: 16px;
+      color: var(--soft-sand);
+    }
+    .cta {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 20px;
+      align-items: center;
+    }
+    .cta-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 12px;
+    }
+    .btn img { display: inline-block; width: 18px; height: 18px; margin-right: 8px; }
+    .social-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border: 1px solid var(--champagne-gold);
+      border-radius: 50%;
+    }
+    .social-link img { width: 18px; height: 18px; }
+    .social-link-gold { background: var(--champagne-gold); }
+    .social-link-gold img { width: 20px; height: 20px; }
+    footer.site {
+      text-align: center;
+      color: var(--soft-sand);
+      padding: 28px 20px;
+      font-size: 13px;
+    }
+    footer.site p { margin: 12px 0 0; }
+    .footer-social {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--champagne-gold);
+      text-decoration: none;
+      letter-spacing: 0.08em;
+    }
+    .footer-social img { width: 18px; height: 18px; }
+    @media (max-width: 1100px) {
+      .gallery-rail { --visible: 3; }
+    }
+    @media (max-width: 900px) {
+      .topbar { flex-wrap: wrap; row-gap: 8px; }
+      .menu { order: 3; width: 100%; justify-content: space-between; gap: 12px; overflow-x: auto; }
+      .menu a { padding: 8px 0; }
+      .hero { --menu-row: 44px; }
+      .categories, .quotes, .cta { grid-template-columns: 1fr; }
+      .category-card { grid-template-columns: 0.8fr 1fr; }
+      .steps, .values { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .cta-actions { align-items: flex-start; }
+    }
+    @media (max-width: 720px) {
+      :root { --logo-size: 88px; --wave-size: 28px; }
+      .topbar { padding-top: 12px; gap: 12px; }
+      .hero { display: block; min-height: 0; border-radius: 22px; }
+      .hero-copy { width: auto; padding: 24px 22px 12px; }
+      .hero-copy h1 { font-size: clamp(36px, 10.5vw, 52px); margin: 8px 0; }
+      .hero-copy p { margin: 0; }
+      .hero-actions { gap: 10px; margin-top: 18px; }
+      .hero-art {
+        position: static;
+        width: min(100%, 520px);
+        margin: 0 auto;
+        -webkit-mask-image: linear-gradient(180deg, transparent, #000 5%);
+        mask-image: linear-gradient(180deg, transparent, #000 5%);
+      }
+      .category-card { grid-template-columns: 1fr; }
+      .gallery-rail { --visible: 2; }
+      .photo-modal { width: calc(100vw - 16px); border-radius: 16px; }
+      .photo-modal-stage img { max-height: calc(100dvh - 18px); }
+      .photo-modal .carousel-btn.prev { left: 8px; }
+      .photo-modal .carousel-btn.next { right: 8px; }
+    }
+    @media (max-width: 480px) {
+      .menu { font-size: 10px; letter-spacing: 0.06em; }
+      .steps, .values { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <img src="dev-assets/logos/png/logo-reduced-on-light.png" alt="ANARINA FASHION" />
+    </a>
+    <nav class="menu">
+      <a href="#sobre" data-i18n="navAbout">Sobre</a>
+      <a href="#estilos" data-i18n="navStyles">Categorias</a>
+      <a href="#processo" data-i18n="navProcess">Processo</a>
+      <a href="#galeria" data-i18n="navGallery">Galeria</a>
+      <a href="#contacto" data-i18n="navContact">Contacto</a>
+    </nav>
+    <div class="topbar-actions">
+      <div class="lang" role="group" aria-label="Idioma / Language">
+        <button type="button" data-lang="pt" aria-pressed="true">PT</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <a class="social-link" href="https://www.instagram.com/anarina.fashion/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" data-i18n-aria="instagramAria">
+        <img src="dev-assets/icons/svg/instagram-dark.svg" alt="" width="18" height="18" />
+      </a>
+      <a class="social-link social-link-gold" href="https://wa.me/351920128032" target="_blank" rel="noopener noreferrer" aria-label="Entrar em contacto pelo WhatsApp" data-i18n-aria="whatsappAria">
+        <img src="dev-assets/icons/svg/whatsapp-dark.svg" alt="" width="20" height="20" />
+      </a>
+    </div>
+  </header>
+  <svg class="water-line" viewBox="0 0 1440 56" preserveAspectRatio="none" aria-hidden="true">
+    <path class="fill" d="M0 0H1440V14C1230 58 980 52 720 28S230 2 0 36Z" />
+    <path class="gold-line" d="M0 36C230 2 460 4 720 28S1230 58 1440 14" />
+  </svg>
+
+  <section class="hero" id="sobre">
+    <div class="hero-copy">
+      <p class="kicker" data-i18n="heroKicker">Roupas de dança sob medida</p>
+      <h1 data-i18n="heroTitle">O seu figurino precisa dançar consigo.</h1>
+      <p data-i18n="heroText">Roupas de dança sob medida, criadas para presença, conforto e elegância. Danças orientais e danças latinas.</p>
+      <div class="hero-actions">
+        <a class="btn btn-gold" href="https://wa.me/351920128032" target="_blank" rel="noopener noreferrer"><img src="dev-assets/icons/svg/whatsapp-dark.svg" alt="" width="18" height="18" /><span data-i18n="ctaContact">Entrar em contacto</span></a>
+        <a class="btn btn-ghost" href="#processo" data-i18n="ctaProcess">Ver o processo</a>
+      </div>
+    </div>
+    <div class="hero-art">
+      <img class="photo" src="dev-assets/photography/hero-dancer-navy.jpg?v=3" alt="Dançarina com macacão de veludo verde e bordado dourado" data-i18n-alt="heroAlt" />
+    </div>
+  </section>
+
+  <section class="section categories" id="estilos">
+    <article class="category-card">
+      <div class="category-carousel" data-carousel="oriental"></div>
+      <div class="category-copy">
+        <p class="kicker" data-i18n="catKicker">Coleção</p>
+        <h2 data-i18n="catOrientalTitle">Danças orientais</h2>
+        <p data-i18n="catOrientalText">Figurinos de dança do ventre, com brilho, movimento e presença de palco.</p>
+        <a href="#galeria" data-i18n="catView">Ver a coleção</a>
+      </div>
+    </article>
+    <article class="category-card">
+      <div class="category-carousel" data-carousel="latina"></div>
+      <div class="category-copy">
+        <p class="kicker" data-i18n="catKicker">Coleção</p>
+        <h2 data-i18n="catLatinTitle">Danças latinas</h2>
+        <p data-i18n="catLatinText">Salsa, bachata, kizomba e tango, com franjas, caimento e liberdade.</p>
+        <a href="#galeria" data-i18n="catView">Ver a coleção</a>
+      </div>
+    </article>
+  </section>
+
+  <section class="section section-band collection-gallery" id="galeria">
+    <p class="kicker" data-i18n="galleryKicker">Galeria</p>
+    <h2 data-i18n="galleryTitle">As coleções</h2>
+    <div class="gallery-block">
+      <div class="gallery-rail" data-gallery="oriental">
+        <div class="gallery-head">
+          <h3 data-i18n="catOrientalTitle">Danças orientais</h3>
+          <div class="gallery-rail-nav">
+            <button type="button" class="rail-btn prev" data-dir="-1">‹</button>
+            <button type="button" class="rail-btn next" data-dir="1">›</button>
+          </div>
+        </div>
+        <div class="gallery-track"></div>
+      </div>
+    </div>
+    <div class="gallery-block">
+      <div class="gallery-rail" data-gallery="latina">
+        <div class="gallery-head">
+          <h3 data-i18n="catLatinTitle">Danças latinas</h3>
+          <div class="gallery-rail-nav">
+            <button type="button" class="rail-btn prev" data-dir="-1">‹</button>
+            <button type="button" class="rail-btn next" data-dir="1">›</button>
+          </div>
+        </div>
+        <div class="gallery-track"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section panel journey" id="processo">
+    <p class="kicker" data-i18n="processKicker">Processo sob medida</p>
+    <h2 data-i18n="processTitle">Da inspiração ao palco</h2>
+    <div class="steps">
+      <article><div class="step-num">1</div><h3 data-i18n="step1Title">Consulta</h3><p class="muted" data-i18n="step1Text">Estilo, visão e movimento.</p></article>
+      <article><div class="step-num">2</div><h3 data-i18n="step2Title">Desenho</h3><p class="muted" data-i18n="step2Text">Silhueta única, tecidos e design.</p></article>
+      <article><div class="step-num">3</div><h3 data-i18n="step3Title">Confeção</h3><p class="muted" data-i18n="step3Text">Materiais nobres e acabamento premium.</p></article>
+      <article><div class="step-num">4</div><h3 data-i18n="step4Title">Prova</h3><p class="muted" data-i18n="step4Text">Caimento perfeito, pronto para dançar.</p></article>
+    </div>
+  </section>
+
+  <section class="section values">
+    <article class="value">
+      <p class="kicker" data-i18n="valuesKicker">Criada para si</p>
+      <h2 data-i18n="valuesTitle">Feita para si. Feita para o movimento.</h2>
+      <p class="muted" data-i18n="valuesText">Cada peça é desenhada à mão, com atenção ao detalhe, caimento e liberdade.</p>
+    </article>
+    <article class="value"><img src="dev-assets/icons/svg/mannequin.svg" alt="" style="width:42px;margin-bottom:12px;" /><h3 data-i18n="value1Title">Caimento</h3><p class="muted" data-i18n="value1Text">Pensado para o corpo e para a dança.</p></article>
+    <article class="value"><img src="dev-assets/figures/svg/rosette.svg" alt="" style="width:42px;margin-bottom:12px;" /><h3 data-i18n="value2Title">Materiais</h3><p class="muted" data-i18n="value2Text">Tecidos de luxo que acompanham cada movimento.</p></article>
+    <article class="value"><img src="dev-assets/figures/svg/sun.svg" alt="" style="width:42px;margin-bottom:12px;" /><h3 data-i18n="value3Title">Exclusivo</h3><p class="muted" data-i18n="value3Text">Criações únicas, feitas para a sua essência.</p></article>
+  </section>
+
+  <!-- Testemunhos escondidos até haver 3 clientes reais. Para voltar a mostrar, retirar o atributo hidden. -->
+  <section class="section quotes" hidden>
+    <blockquote class="quote"><span data-i18n="quote1">“A peça é incrível e o desenho simplesmente comovente.”</span><br /><span class="gold" data-i18n="quote1By">Sofia, EUA</span></blockquote>
+    <blockquote class="quote"><span data-i18n="quote2">“Senti-me elegante, confiante e livre para me mover.”</span><br /><span class="gold" data-i18n="quote2By">Camila, Brasil</span></blockquote>
+    <blockquote class="quote"><span data-i18n="quote3">“A qualidade e o cuidado em cada detalhe são incomparáveis.”</span><br /><span class="gold" data-i18n="quote3By">Elena, Espanha</span></blockquote>
+  </section>
+
+  <section class="section section-band cta" id="contacto">
+    <div>
+      <p class="kicker" data-i18n="contactKicker">Orçamento sob medida</p>
+      <h2 data-i18n="contactTitle">Vamos criar algo único.</h2>
+      <p class="muted" data-i18n="contactText">Fale connosco no WhatsApp e receba o seu orçamento. Fotos autorais das peças entram nesta área na versão final.</p>
+    </div>
+    <div class="cta-actions">
+      <a class="btn btn-gold" href="https://wa.me/351920128032" target="_blank" rel="noopener noreferrer"><img src="dev-assets/icons/svg/whatsapp-dark.svg" alt="" width="18" height="18" /><span data-i18n="ctaContact">Entrar em contacto</span></a>
+      <a class="btn btn-ghost" href="https://www.instagram.com/anarina.fashion/" target="_blank" rel="noopener noreferrer"><img src="dev-assets/icons/svg/instagram.svg" alt="" width="18" height="18" /><span>Instagram</span></a>
+    </div>
+  </section>
+
+  <dialog class="photo-modal" aria-labelledby="photo-modal-img">
+    <div class="photo-modal-stage">
+      <img id="photo-modal-img" alt="" />
+      <button type="button" class="carousel-btn prev" data-dir="-1">‹</button>
+      <button type="button" class="carousel-btn next" data-dir="1">›</button>
+      <button type="button" class="photo-modal-close">×</button>
+      <span class="photo-modal-count"></span>
+    </div>
+  </dialog>
+
+  <footer class="site">
+    <a class="footer-social" href="https://www.instagram.com/anarina.fashion/" target="_blank" rel="noopener noreferrer">
+      <img src="dev-assets/icons/svg/instagram.svg" alt="" width="18" height="18" />
+      <span>@anarina.fashion</span>
+    </a>
+    <p data-i18n="footer">Água, luz e movimento em cada detalhe. ANARINA FASHION 2026.</p>
+  </footer>
+  <script>
+    const copy = {
+      pt: {
+        title: "ANARINA FASHION - Landing page",
+        navAbout: "Sobre",
+        navStyles: "Categorias",
+        navProcess: "Processo",
+        navGallery: "Galeria",
+        navContact: "Contacto",
+        ctaContact: "Entrar em contacto",
+        instagramAria: "Instagram da ANARINA FASHION",
+        whatsappAria: "Entrar em contacto pelo WhatsApp",
+        heroKicker: "Roupas de dança sob medida",
+        heroTitle: "O seu figurino precisa dançar consigo.",
+        heroText: "Roupas de dança sob medida, criadas para presença, conforto e elegância. Danças orientais e danças latinas.",
+        heroAlt: "Dançarina com macacão de veludo verde e bordado dourado",
+        ctaProcess: "Ver o processo",
+        catKicker: "Coleção",
+        catOrientalTitle: "Danças orientais",
+        catOrientalText: "Figurinos de dança do ventre, com brilho, movimento e presença de palco.",
+        catOrientalAlt: "Figurino de danças orientais",
+        catView: "Ver a coleção",
+        galleryKicker: "Galeria",
+        galleryTitle: "As coleções",
+        catLatinTitle: "Danças latinas",
+        catLatinText: "Salsa, bachata, kizomba e tango, com franjas, caimento e liberdade.",
+        catLatinAlt: "Figurino de danças latinas",
+        catLatinAlt2: "Peça da coleção latina",
+        catLatinAlt3: "Conjunto da coleção latina",
+        carouselPrev: "Foto anterior",
+        carouselNext: "Foto seguinte",
+        galleryPrev: "Vestidos anteriores",
+        galleryNext: "Vestidos seguintes",
+        photoOpen: "Ampliar foto",
+        photoClose: "Fechar",
+        processKicker: "Processo sob medida",
+        processTitle: "Da inspiração ao palco",
+        step1Title: "Consulta",
+        step1Text: "Estilo, visão e movimento.",
+        step2Title: "Desenho",
+        step2Text: "Silhueta única, tecidos e design.",
+        step3Title: "Confeção",
+        step3Text: "Materiais nobres e acabamento premium.",
+        step4Title: "Prova",
+        step4Text: "Caimento perfeito, pronto para dançar.",
+        valuesKicker: "Criada para si",
+        valuesTitle: "Feita para si. Feita para o movimento.",
+        valuesText: "Cada peça é desenhada à mão, com atenção ao detalhe, caimento e liberdade.",
+        value1Title: "Caimento",
+        value1Text: "Pensado para o corpo e para a dança.",
+        value2Title: "Materiais",
+        value2Text: "Tecidos de luxo que acompanham cada movimento.",
+        value3Title: "Exclusivo",
+        value3Text: "Criações únicas, feitas para a sua essência.",
+        quote1: "“A peça é incrível e o desenho simplesmente comovente.”",
+        quote1By: "Sofia, EUA",
+        quote2: "“Senti-me elegante, confiante e livre para me mover.”",
+        quote2By: "Camila, Brasil",
+        quote3: "“A qualidade e o cuidado em cada detalhe são incomparáveis.”",
+        quote3By: "Elena, Espanha",
+        contactKicker: "Orçamento sob medida",
+        contactTitle: "Vamos criar algo único.",
+        contactText: "Fale connosco no WhatsApp e receba o seu orçamento. Fotos autorais das peças entram nesta área na versão final.",
+        footer: "Água, luz e movimento em cada detalhe. ANARINA FASHION 2026."
+      },
+      en: {
+        title: "ANARINA FASHION - Landing page",
+        navAbout: "About",
+        navStyles: "Categories",
+        navProcess: "Process",
+        navGallery: "Gallery",
+        navContact: "Contact",
+        ctaContact: "Get in touch",
+        instagramAria: "ANARINA FASHION on Instagram",
+        whatsappAria: "Get in touch on WhatsApp",
+        heroKicker: "Custom-made dancewear",
+        heroTitle: "Your costume needs to dance with you.",
+        heroText: "Custom-made dancewear created for presence, comfort and elegance. Oriental dance and Latin dance.",
+        heroAlt: "Dancer in a green velvet jumpsuit with gold embroidery",
+        ctaProcess: "See the process",
+        catKicker: "Collection",
+        catOrientalTitle: "Oriental dance",
+        catOrientalText: "Belly dance costumes with sparkle, movement and stage presence.",
+        catOrientalAlt: "Oriental dance costume",
+        catView: "See the collection",
+        galleryKicker: "Gallery",
+        galleryTitle: "The collections",
+        catLatinTitle: "Latin dance",
+        catLatinText: "Salsa, bachata, kizomba and tango, with fringe, fit and freedom.",
+        catLatinAlt: "Latin dance costume",
+        catLatinAlt2: "Latin collection piece",
+        catLatinAlt3: "Latin collection set",
+        carouselPrev: "Previous photo",
+        carouselNext: "Next photo",
+        galleryPrev: "Previous dresses",
+        galleryNext: "Next dresses",
+        photoOpen: "Enlarge photo",
+        photoClose: "Close",
+        processKicker: "Custom-made process",
+        processTitle: "From inspiration to the stage",
+        step1Title: "Consultation",
+        step1Text: "Style, vision and movement.",
+        step2Title: "Design",
+        step2Text: "Unique silhouette, fabrics and design.",
+        step3Title: "Crafting",
+        step3Text: "Noble materials and premium finish.",
+        step4Title: "Fitting",
+        step4Text: "Perfect fit, ready to dance.",
+        valuesKicker: "Made for you",
+        valuesTitle: "Made for you. Made to move.",
+        valuesText: "Every piece is handcrafted with attention to detail, fit and freedom.",
+        value1Title: "Perfect fit",
+        value1Text: "Tailored to your body and your dance.",
+        value2Title: "Finest materials",
+        value2Text: "Luxurious fabrics that follow every movement.",
+        value3Title: "Exclusive",
+        value3Text: "Unique creations made to express your essence.",
+        quote1: "“The piece is incredible and the design is simply moving.”",
+        quote1By: "Sofia, USA",
+        quote2: "“I felt elegant, confident and free to move.”",
+        quote2By: "Camila, Brazil",
+        quote3: "“The quality and care in every detail are unmatched.”",
+        quote3By: "Elena, Spain",
+        contactKicker: "Custom quote",
+        contactTitle: "Let's create something unique.",
+        contactText: "Chat with us on WhatsApp and receive your quote. Original photos of the pieces will go in this area in the final version.",
+        footer: "Water, light and movement in every detail. ANARINA FASHION 2026."
+      }
+    };
+
+    function currentLang() {
+      const params = new URLSearchParams(window.location.search);
+      const fromUrl = params.get("lang");
+      if (fromUrl === "en" || fromUrl === "pt") return fromUrl;
+      const stored = localStorage.getItem("anarina-lang");
+      return stored === "en" ? "en" : "pt";
+    }
+
+    const collections = {
+      oriental: [
+        { cover: "dev-assets/photography/collections/orientais/oriental-10.png", photos: ["dev-assets/photography/collections/orientais/oriental-10.png", "dev-assets/photography/collections/orientais/oriental-11.png"] },
+        { cover: "dev-assets/photography/collections/orientais/oriental-03.png", photos: ["dev-assets/photography/collections/orientais/oriental-03.png", "dev-assets/photography/collections/orientais/oriental-04.png"] },
+        { cover: "dev-assets/photography/collections/orientais/oriental-05.png", photos: ["dev-assets/photography/collections/orientais/oriental-05.png", "dev-assets/photography/collections/orientais/oriental-06.png", "dev-assets/photography/collections/orientais/oriental-07.png", "dev-assets/photography/collections/orientais/oriental-08.png"] },
+        { cover: "dev-assets/photography/collections/orientais/oriental-09.png", photos: ["dev-assets/photography/collections/orientais/oriental-09.png"] },
+        { cover: "dev-assets/photography/collections/orientais/oriental-12.png", photos: ["dev-assets/photography/collections/orientais/oriental-12.png"] }
+      ],
+      latina: [
+        { cover: "dev-assets/photography/collections/latina/latina-01.png", photos: ["dev-assets/photography/collections/latina/latina-01.png", "dev-assets/photography/collections/latina/latina-02.png"] },
+        { cover: "dev-assets/photography/collections/latina/latina-03.jpg", photos: ["dev-assets/photography/collections/latina/latina-03.jpg"] },
+        { cover: "dev-assets/photography/collections/latina/latina-04.jpg", photos: ["dev-assets/photography/collections/latina/latina-04.jpg", "dev-assets/photography/collections/latina/latina-05.png", "dev-assets/photography/collections/latina/latina-06.png", "dev-assets/photography/collections/latina/latina-07.jpg"] },
+        { cover: "dev-assets/photography/collections/latina/latina-08.png", photos: ["dev-assets/photography/collections/latina/latina-08.png", "dev-assets/photography/collections/latina/latina-09.png"] }
+      ]
+    };
+
+    // Photos with a real setting fill the card; the value keeps the model centred in the crop.
+    const scenes = { "latina-01": "50% 50%", "latina-04": "54% 50%", "latina-07": "50% 50%" };
+
+    function carouselMarkup() {
+      return '<img alt="" /><button type="button" class="carousel-btn prev" data-dir="-1">‹</button><button type="button" class="carousel-btn next" data-dir="1">›</button><div class="carousel-dots"></div>';
+    }
+
+    const photoModal = document.querySelector(".photo-modal");
+    const modalStage = photoModal.querySelector(".photo-modal-stage");
+    const modalImage = photoModal.querySelector("img");
+    const modalPrev = photoModal.querySelector(".prev");
+    const modalNext = photoModal.querySelector(".next");
+    const modalClose = photoModal.querySelector(".photo-modal-close");
+    const modalCount = photoModal.querySelector(".photo-modal-count");
+    let modalPhotos = [];
+    let modalIndex = 0;
+    let modalAlt = "";
+    let modalOpener = null;
+
+    function showModalPhoto(nextIndex) {
+      modalIndex = (nextIndex + modalPhotos.length) % modalPhotos.length;
+      const path = modalPhotos[modalIndex];
+      modalImage.src = path + "?v=white2";
+      modalImage.alt = modalAlt;
+      modalStage.classList.toggle("is-scene", Boolean(scenes[path.split("/").pop().split(".")[0]]));
+      modalCount.textContent = (modalIndex + 1) + " / " + modalPhotos.length;
+    }
+
+    function openPhotoModal(photos, index, alt, opener) {
+      modalPhotos = photos;
+      modalAlt = alt;
+      modalOpener = opener;
+      const multi = photos.length > 1;
+      modalPrev.hidden = !multi;
+      modalNext.hidden = !multi;
+      modalCount.hidden = !multi;
+      showModalPhoto(index);
+      photoModal.showModal();
+      modalClose.focus();
+    }
+
+    modalPrev.addEventListener("click", () => showModalPhoto(modalIndex - 1));
+    modalNext.addEventListener("click", () => showModalPhoto(modalIndex + 1));
+    modalClose.addEventListener("click", () => photoModal.close());
+    photoModal.addEventListener("click", (event) => {
+      if (event.target === photoModal) photoModal.close();
+    });
+    photoModal.addEventListener("keydown", (event) => {
+      if (modalPhotos.length < 2) return;
+      if (event.key === "ArrowLeft") showModalPhoto(modalIndex - 1);
+      if (event.key === "ArrowRight") showModalPhoto(modalIndex + 1);
+    });
+    photoModal.addEventListener("close", () => {
+      if (modalOpener) modalOpener.focus();
+    });
+
+    function mountCarousel(root, photos, altKey) {
+      let alt = "";
+      root.innerHTML = carouselMarkup();
+      const image = root.querySelector("img");
+      const dots = root.querySelector(".carousel-dots");
+      const prev = root.querySelector(".prev");
+      const next = root.querySelector(".next");
+      let index = 0;
+      const multi = photos.length > 1;
+      prev.hidden = !multi;
+      next.hidden = !multi;
+      dots.hidden = !multi;
+      photos.forEach((_, photoIndex) => {
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.addEventListener("click", () => show(photoIndex));
+        dots.appendChild(dot);
+      });
+      function show(nextIndex) {
+        index = (nextIndex + photos.length) % photos.length;
+        image.src = photos[index] + "?v=white2";
+        image.alt = alt;
+        const scene = scenes[photos[index].split("/").pop().split(".")[0]];
+        image.classList.toggle("is-scene", Boolean(scene));
+        image.style.objectPosition = scene || "";
+        dots.querySelectorAll("button").forEach((dot, dotIndex) => {
+          dot.setAttribute("aria-current", String(dotIndex === index));
+        });
+      }
+      prev.addEventListener("click", () => show(index - 1));
+      next.addEventListener("click", () => show(index + 1));
+      show(0);
+      root.refreshLang = (dict) => {
+        alt = dict[altKey];
+        prev.setAttribute("aria-label", dict.carouselPrev);
+        next.setAttribute("aria-label", dict.carouselNext);
+        image.alt = alt;
+        if (root.openPhotos) {
+          image.setAttribute("role", "button");
+          image.tabIndex = 0;
+          image.setAttribute("aria-label", alt + ". " + dict.photoOpen);
+        }
+      };
+      if (root.openPhotos) {
+        const open = () => openPhotoModal(photos, index, alt, image);
+        image.addEventListener("click", open);
+        image.addEventListener("keydown", (event) => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            open();
+          }
+        });
+      }
+    }
+
+    function mountCollections() {
+      document.querySelectorAll("[data-carousel]").forEach((root) => {
+        const models = collections[root.dataset.carousel];
+        const altKey = root.dataset.carousel === "oriental" ? "catOrientalAlt" : "catLatinAlt";
+        mountCarousel(root, models.map((model) => model.cover), altKey);
+      });
+      document.querySelectorAll("[data-gallery]").forEach((rail) => {
+        const track = rail.querySelector(".gallery-track");
+        const altKey = rail.dataset.gallery === "oriental" ? "catOrientalAlt" : "catLatinAlt";
+        collections[rail.dataset.gallery].forEach((model) => {
+          const card = document.createElement("article");
+          card.className = "model-card";
+          card.openPhotos = true;
+          track.appendChild(card);
+          mountCarousel(card, model.photos, altKey);
+        });
+        mountGalleryRail(rail);
+      });
+    }
+
+    function mountGalleryRail(rail) {
+      const track = rail.querySelector(".gallery-track");
+      const nav = rail.querySelector(".gallery-rail-nav");
+      const prev = rail.querySelector(".rail-btn.prev");
+      const next = rail.querySelector(".rail-btn.next");
+      function step() {
+        const card = track.querySelector(".model-card");
+        return card ? card.getBoundingClientRect().width + 12 : track.clientWidth;
+      }
+      function update() {
+        const max = track.scrollWidth - track.clientWidth;
+        const overflow = max > 4;
+        nav.hidden = !overflow;
+        prev.disabled = track.scrollLeft <= 2;
+        next.disabled = track.scrollLeft >= max - 2;
+      }
+      prev.addEventListener("click", () => track.scrollBy({ left: -step(), behavior: "smooth" }));
+      next.addEventListener("click", () => track.scrollBy({ left: step(), behavior: "smooth" }));
+      track.addEventListener("scroll", update, { passive: true });
+      window.addEventListener("resize", update);
+      rail.refreshLang = (dict) => {
+        prev.setAttribute("aria-label", dict.galleryPrev);
+        next.setAttribute("aria-label", dict.galleryNext);
+      };
+      update();
+    }
+
+    function applyLang(lang) {
+      const dict = copy[lang];
+      document.documentElement.lang = lang;
+      document.title = dict.title;
+      document.querySelectorAll("[data-i18n]").forEach((node) => {
+        node.textContent = dict[node.dataset.i18n];
+      });
+      document.querySelectorAll("[data-i18n-alt]").forEach((node) => {
+        node.alt = dict[node.dataset.i18nAlt];
+      });
+      document.querySelectorAll("[data-i18n-aria]").forEach((node) => {
+        node.setAttribute("aria-label", dict[node.dataset.i18nAria]);
+      });
+      document.querySelectorAll("[data-carousel], .model-card, [data-gallery]").forEach((root) => {
+        if (root.refreshLang) root.refreshLang(dict);
+      });
+      modalAlt = modalOpener ? modalOpener.alt.split(". ")[0] : modalAlt;
+      if (photoModal.open) modalImage.alt = modalAlt;
+      modalPrev.setAttribute("aria-label", dict.carouselPrev);
+      modalNext.setAttribute("aria-label", dict.carouselNext);
+      modalClose.setAttribute("aria-label", dict.photoClose);
+      document.querySelectorAll(".lang button").forEach((button) => {
+        button.setAttribute("aria-pressed", String(button.dataset.lang === lang));
+      });
+      localStorage.setItem("anarina-lang", lang);
+      const url = new URL(window.location.href);
+      url.searchParams.set("lang", lang);
+      history.replaceState({}, "", url);
+    }
+
+    document.querySelectorAll(".lang button").forEach((button) => {
+      button.addEventListener("click", () => applyLang(button.dataset.lang));
+    });
+
+    mountCollections();
+    applyLang(currentLang());
+  </script>
+</body>
+</html>

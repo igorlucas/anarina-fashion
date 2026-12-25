@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ANARINA FASHION - Instagram</title>
+  <link rel="stylesheet" href="assets/brand.css" />
+  <link rel="icon" href="dev-assets/logos/favicon/favicon-32.png" />
+  <style>
+    body { padding: 40px 0 64px; }
+    .layout {
+      width: min(1180px, calc(100% - 40px));
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 360px) minmax(0, 1fr);
+      gap: 32px;
+    }
+    .phone {
+      background: #111;
+      border-radius: 36px;
+      padding: 14px;
+      box-shadow: var(--shadow);
+      width: min(360px, 100%);
+      max-width: 100%;
+      min-width: 0;
+      margin: 0 auto;
+    }
+    .screen {
+      background: var(--ivory-silk);
+      border-radius: 26px;
+      overflow: hidden;
+      min-height: 720px;
+      min-width: 0;
+    }
+    .profile { padding: 22px 18px 12px; text-align: center; }
+    .profile p { overflow-wrap: anywhere; }
+    .avatar {
+      width: 92px; height: 92px; margin: 0 auto 10px;
+      border-radius: 50%;
+      border: 1px solid var(--champagne-gold);
+      display: grid; place-items: center;
+      background: white;
+      overflow: hidden;
+    }
+    .avatar img { width: 78px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 3px;
+      padding: 8px;
+    }
+    .tile {
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
+      padding: 10px;
+      text-align: center;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+    }
+    .highlights {
+      display: flex;
+      gap: 10px;
+      overflow: auto;
+      padding: 8px 14px 16px;
+    }
+    .hl { text-align: center; font-size: 10px; min-width: 58px; }
+    .hl i {
+      display: block;
+      width: 48px; height: 48px;
+      margin: 0 auto 6px;
+      border-radius: 50%;
+      border: 1px solid var(--champagne-gold);
+      background: white;
+    }
+    .posts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .post {
+      aspect-ratio: 1;
+      border-radius: 24px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid var(--line);
+    }
+    .post h3 { margin: 0; font-size: 34px; line-height: 1; }
+    @media (max-width: 900px) {
+      .layout, .posts { grid-template-columns: minmax(0, 1fr); }
+      .phone { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside class="phone">
+      <div class="screen">
+        <div class="profile">
+          <div class="avatar"><img src="assets/logos/logo-reduced-c06.png" alt="Avatar ANARINA" /></div>
+          <strong>@anarinafashion</strong>
+          <p class="muted" style="margin:6px 0 0;">Custom-made dancewear<br />Salsa | Bachata | Kizomba | Tango</p>
+        </div>
+        <div class="highlights">
+          <div class="hl"><i></i>Sobre</div>
+          <div class="hl"><i></i>Medida</div>
+          <div class="hl"><i></i>Salsa</div>
+          <div class="hl"><i></i>Bachata</div>
+          <div class="hl"><i></i>Kizomba</div>
+          <div class="hl"><i></i>Tango</div>
+          <div class="hl"><i></i>Ventre</div>
+          <div class="hl"><i></i>Quote</div>
+        </div>
+        <div class="grid">
+          <div class="tile" style="background:#0E0D0B;color:#C5A15A;">MARCA</div>
+          <div class="tile" style="background:#C5A15A;color:#0E0D0B;">PROCESSO</div>
+          <div class="tile" style="background:#541E2A;color:#F8F5EE;">PALCO</div>
+          <div class="tile" style="background:#1F6F78;color:#F8F5EE;">PERSA</div>
+          <div class="tile" style="background:#D7C7AA;color:#0E0D0B;">TECIDO</div>
+          <div class="tile" style="background:#0D1A26;color:#C5A15A;">CTA</div>
+        </div>
+      </div>
+    </aside>
+
+    <main>
+      <p class="kicker">Instagram visual system</p>
+      <h1>Primeiros conteúdos</h1>
+      <p class="muted">Grelha pensada para apresentar a marca, o processo sob medida, os tecidos, os estilos e o pedido de orçamento no WhatsApp.</p>
+      <div class="posts">
+        <article class="post" style="background:#0E0D0B;color:#F8F5EE;">
+          <img src="assets/logos/logo-primary-c01-on-dark.png" alt="" style="width:150px;" />
+          <h3>Nascida do movimento.</h3>
+        </article>
+        <article class="post" style="background:#F8F5EE;">
+          <p class="kicker">Sob medida</p>
+          <h3>Do tecido à prova, cada peça nasce para si.</h3>
+          <img src="assets/elements/water.svg" alt="" />
+        </article>
+        <article class="post" style="background:#541E2A;color:#F8F5EE;">
+          <p class="kicker">Palco</p>
+          <h3>Presença, caimento e elegância.</h3>
+          <img src="assets/elements/flame.svg" alt="" style="width:48px;" />
+        </article>
+        <article class="post" style="background:#0D1A26;color:#F8F5EE;">
+          <img src="assets/elements/sun.svg" alt="" style="width:92px;" />
+          <h3>Água, luz e movimento em cada detalhe.</h3>
+        </article>
+        <article class="post" style="background:#C5A15A;color:#0E0D0B;">
+          <p class="kicker">Coleções</p>
+          <h3>Danças orientais e danças latinas.</h3>
+          <img src="assets/elements/rosette.svg" alt="" style="width:72px;" />
+        </article>
+        <article class="post" style="background:#F8F5EE;">
+          <p class="kicker">WhatsApp</p>
+          <h3>Peça o seu orçamento sob medida.</h3>
+          <a class="btn btn-gold" href="landing.html">Pedir orçamento</a>
+        </article>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

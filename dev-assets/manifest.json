@@ -1,0 +1,608 @@
+{
+  "logos": [
+    {
+      "file": "logos\\png\\logo-primary.png",
+      "size": [
+        2135,
+        2226
+      ],
+      "note": "exact PDF logo, high-resolution page render with transparent background"
+    },
+    {
+      "file": "logos\\png\\logo-primary-on-dark.png",
+      "size": [
+        2135,
+        2226
+      ],
+      "note": "exact PDF logo, high-resolution page render with transparent background"
+    },
+    {
+      "file": "logos\\png\\logo-reduced-on-light.png",
+      "size": [
+        2084,
+        2103
+      ],
+      "note": "exact PDF logo, high-resolution page render with transparent background"
+    },
+    {
+      "file": "logos\\png\\logo-reduced-on-dark.png",
+      "size": [
+        2084,
+        2103
+      ],
+      "note": "exact PDF logo, high-resolution page render with transparent background"
+    },
+    {
+      "file": "logos\\png\\logo-submark.png",
+      "size": [
+        2295,
+        2004
+      ],
+      "note": "exact PDF logo, high-resolution page render with transparent background"
+    },
+    {
+      "file": "logos\\png\\logo-submark-on-dark.png",
+      "size": [
+        2295,
+        2004
+      ],
+      "note": "exact PDF logo, high-resolution page render with transparent background"
+    },
+    {
+      "file": "logos\\png\\logo-c02-boutique.png",
+      "size": [
+        1605,
+        2108
+      ],
+      "note": "exact PDF logo, high-resolution page render with transparent background"
+    },
+    {
+      "file": "logos\\png\\logo-c03-monogram.png",
+      "size": [
+        2309,
+        1889
+      ],
+      "note": "exact PDF logo, high-resolution page render with transparent background"
+    },
+    {
+      "file": "logos\\png\\logo-c05-monoline.png",
+      "size": [
+        2086,
+        2103
+      ],
+      "note": "exact PDF logo, high-resolution page render with transparent background"
+    },
+    {
+      "file": "logos\\png\\native\\logo-primary-native.png",
+      "size": [
+        507,
+        529
+      ],
+      "note": "native PDF image with soft mask applied"
+    },
+    {
+      "file": "logos\\png\\native\\logo-reduced-native.png",
+      "size": [
+        563,
+        568
+      ],
+      "note": "native PDF image with soft mask applied"
+    },
+    {
+      "file": "logos\\png\\native\\logo-submark-native.png",
+      "size": [
+        546,
+        482
+      ],
+      "note": "native PDF image with soft mask applied"
+    }
+  ],
+  "favicons": [
+    {
+      "file": "logos\\favicon\\favicon-16.png",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "file": "logos\\favicon\\favicon-32.png",
+      "size": [
+        32,
+        32
+      ]
+    },
+    {
+      "file": "logos\\favicon\\favicon-48.png",
+      "size": [
+        48,
+        48
+      ]
+    },
+    {
+      "file": "logos\\favicon\\favicon-180.png",
+      "size": [
+        180,
+        180
+      ]
+    },
+    {
+      "file": "logos\\favicon\\favicon-192.png",
+      "size": [
+        192,
+        192
+      ]
+    },
+    {
+      "file": "logos\\favicon\\favicon-512.png",
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "file": "logos\\favicon\\favicon.ico",
+      "size": [
+        32,
+        32
+      ]
+    }
+  ],
+  "vectors": [
+    {
+      "file": "icons\\png\\24\\arrow-right.png",
+      "size": 24,
+      "source": "arrow-right.svg"
+    },
+    {
+      "file": "icons\\png\\32\\arrow-right.png",
+      "size": 32,
+      "source": "arrow-right.svg"
+    },
+    {
+      "file": "icons\\png\\48\\arrow-right.png",
+      "size": 48,
+      "source": "arrow-right.svg"
+    },
+    {
+      "file": "icons\\png\\64\\arrow-right.png",
+      "size": 64,
+      "source": "arrow-right.svg"
+    },
+    {
+      "file": "icons\\png\\128\\arrow-right.png",
+      "size": 128,
+      "source": "arrow-right.svg"
+    },
+    {
+      "file": "icons\\png\\24\\mannequin.png",
+      "size": 24,
+      "source": "mannequin.svg"
+    },
+    {
+      "file": "icons\\png\\32\\mannequin.png",
+      "size": 32,
+      "source": "mannequin.svg"
+    },
+    {
+      "file": "icons\\png\\48\\mannequin.png",
+      "size": 48,
+      "source": "mannequin.svg"
+    },
+    {
+      "file": "icons\\png\\64\\mannequin.png",
+      "size": 64,
+      "source": "mannequin.svg"
+    },
+    {
+      "file": "icons\\png\\128\\mannequin.png",
+      "size": 128,
+      "source": "mannequin.svg"
+    },
+    {
+      "file": "icons\\png\\24\\sparkle.png",
+      "size": 24,
+      "source": "sparkle.svg"
+    },
+    {
+      "file": "icons\\png\\32\\sparkle.png",
+      "size": 32,
+      "source": "sparkle.svg"
+    },
+    {
+      "file": "icons\\png\\48\\sparkle.png",
+      "size": 48,
+      "source": "sparkle.svg"
+    },
+    {
+      "file": "icons\\png\\64\\sparkle.png",
+      "size": 64,
+      "source": "sparkle.svg"
+    },
+    {
+      "file": "icons\\png\\128\\sparkle.png",
+      "size": 128,
+      "source": "sparkle.svg"
+    },
+    {
+      "file": "icons\\png\\24\\style-bachata.png",
+      "size": 24,
+      "source": "style-bachata.svg"
+    },
+    {
+      "file": "icons\\png\\32\\style-bachata.png",
+      "size": 32,
+      "source": "style-bachata.svg"
+    },
+    {
+      "file": "icons\\png\\48\\style-bachata.png",
+      "size": 48,
+      "source": "style-bachata.svg"
+    },
+    {
+      "file": "icons\\png\\64\\style-bachata.png",
+      "size": 64,
+      "source": "style-bachata.svg"
+    },
+    {
+      "file": "icons\\png\\128\\style-bachata.png",
+      "size": 128,
+      "source": "style-bachata.svg"
+    },
+    {
+      "file": "icons\\png\\24\\style-belly.png",
+      "size": 24,
+      "source": "style-belly.svg"
+    },
+    {
+      "file": "icons\\png\\32\\style-belly.png",
+      "size": 32,
+      "source": "style-belly.svg"
+    },
+    {
+      "file": "icons\\png\\48\\style-belly.png",
+      "size": 48,
+      "source": "style-belly.svg"
+    },
+    {
+      "file": "icons\\png\\64\\style-belly.png",
+      "size": 64,
+      "source": "style-belly.svg"
+    },
+    {
+      "file": "icons\\png\\128\\style-belly.png",
+      "size": 128,
+      "source": "style-belly.svg"
+    },
+    {
+      "file": "icons\\png\\24\\style-kizomba.png",
+      "size": 24,
+      "source": "style-kizomba.svg"
+    },
+    {
+      "file": "icons\\png\\32\\style-kizomba.png",
+      "size": 32,
+      "source": "style-kizomba.svg"
+    },
+    {
+      "file": "icons\\png\\48\\style-kizomba.png",
+      "size": 48,
+      "source": "style-kizomba.svg"
+    },
+    {
+      "file": "icons\\png\\64\\style-kizomba.png",
+      "size": 64,
+      "source": "style-kizomba.svg"
+    },
+    {
+      "file": "icons\\png\\128\\style-kizomba.png",
+      "size": 128,
+      "source": "style-kizomba.svg"
+    },
+    {
+      "file": "icons\\png\\24\\style-salsa.png",
+      "size": 24,
+      "source": "style-salsa.svg"
+    },
+    {
+      "file": "icons\\png\\32\\style-salsa.png",
+      "size": 32,
+      "source": "style-salsa.svg"
+    },
+    {
+      "file": "icons\\png\\48\\style-salsa.png",
+      "size": 48,
+      "source": "style-salsa.svg"
+    },
+    {
+      "file": "icons\\png\\64\\style-salsa.png",
+      "size": 64,
+      "source": "style-salsa.svg"
+    },
+    {
+      "file": "icons\\png\\128\\style-salsa.png",
+      "size": 128,
+      "source": "style-salsa.svg"
+    },
+    {
+      "file": "icons\\png\\24\\style-tango.png",
+      "size": 24,
+      "source": "style-tango.svg"
+    },
+    {
+      "file": "icons\\png\\32\\style-tango.png",
+      "size": 32,
+      "source": "style-tango.svg"
+    },
+    {
+      "file": "icons\\png\\48\\style-tango.png",
+      "size": 48,
+      "source": "style-tango.svg"
+    },
+    {
+      "file": "icons\\png\\64\\style-tango.png",
+      "size": 64,
+      "source": "style-tango.svg"
+    },
+    {
+      "file": "icons\\png\\128\\style-tango.png",
+      "size": 128,
+      "source": "style-tango.svg"
+    },
+    {
+      "file": "icons\\png\\24\\whatsapp-dark.png",
+      "size": 24,
+      "source": "whatsapp-dark.svg"
+    },
+    {
+      "file": "icons\\png\\32\\whatsapp-dark.png",
+      "size": 32,
+      "source": "whatsapp-dark.svg"
+    },
+    {
+      "file": "icons\\png\\48\\whatsapp-dark.png",
+      "size": 48,
+      "source": "whatsapp-dark.svg"
+    },
+    {
+      "file": "icons\\png\\64\\whatsapp-dark.png",
+      "size": 64,
+      "source": "whatsapp-dark.svg"
+    },
+    {
+      "file": "icons\\png\\128\\whatsapp-dark.png",
+      "size": 128,
+      "source": "whatsapp-dark.svg"
+    },
+    {
+      "file": "icons\\png\\24\\whatsapp.png",
+      "size": 24,
+      "source": "whatsapp.svg"
+    },
+    {
+      "file": "icons\\png\\32\\whatsapp.png",
+      "size": 32,
+      "source": "whatsapp.svg"
+    },
+    {
+      "file": "icons\\png\\48\\whatsapp.png",
+      "size": 48,
+      "source": "whatsapp.svg"
+    },
+    {
+      "file": "icons\\png\\64\\whatsapp.png",
+      "size": 64,
+      "source": "whatsapp.svg"
+    },
+    {
+      "file": "icons\\png\\128\\whatsapp.png",
+      "size": 128,
+      "source": "whatsapp.svg"
+    },
+    {
+      "file": "figures\\png\\256\\flame.png",
+      "size": 256,
+      "source": "flame.svg"
+    },
+    {
+      "file": "figures\\png\\512\\flame.png",
+      "size": 512,
+      "source": "flame.svg"
+    },
+    {
+      "file": "figures\\png\\1024\\flame.png",
+      "size": 1024,
+      "source": "flame.svg"
+    },
+    {
+      "file": "figures\\png\\256\\rosette.png",
+      "size": 256,
+      "source": "rosette.svg"
+    },
+    {
+      "file": "figures\\png\\512\\rosette.png",
+      "size": 512,
+      "source": "rosette.svg"
+    },
+    {
+      "file": "figures\\png\\1024\\rosette.png",
+      "size": 1024,
+      "source": "rosette.svg"
+    },
+    {
+      "file": "figures\\png\\256\\sparkle-divider.png",
+      "size": 256,
+      "source": "sparkle-divider.svg"
+    },
+    {
+      "file": "figures\\png\\512\\sparkle-divider.png",
+      "size": 512,
+      "source": "sparkle-divider.svg"
+    },
+    {
+      "file": "figures\\png\\1024\\sparkle-divider.png",
+      "size": 1024,
+      "source": "sparkle-divider.svg"
+    },
+    {
+      "file": "figures\\png\\256\\sun.png",
+      "size": 256,
+      "source": "sun.svg"
+    },
+    {
+      "file": "figures\\png\\512\\sun.png",
+      "size": 512,
+      "source": "sun.svg"
+    },
+    {
+      "file": "figures\\png\\1024\\sun.png",
+      "size": 1024,
+      "source": "sun.svg"
+    },
+    {
+      "file": "figures\\png\\256\\water.png",
+      "size": 256,
+      "source": "water.svg"
+    },
+    {
+      "file": "figures\\png\\512\\water.png",
+      "size": 512,
+      "source": "water.svg"
+    },
+    {
+      "file": "figures\\png\\1024\\water.png",
+      "size": 1024,
+      "source": "water.svg"
+    }
+  ],
+  "photography": [
+    {
+      "file": "photography\\reference\\hero-dancer-reference.png",
+      "size": [
+        790,
+        660
+      ],
+      "note": "cropped from landing mockup; replace with original brand photography"
+    },
+    {
+      "file": "photography\\collections\\latina\\latina-01.png",
+      "size": [
+        1086,
+        1448
+      ],
+      "note": "collection photography supplied for the landing"
+    },
+    {
+      "file": "photography\\collections\\latina\\latina-02.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "note": "collection photography supplied for the landing"
+    },
+    {
+      "file": "photography\\collections\\latina\\latina-03.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "note": "collection photography supplied for the landing"
+    },
+    {
+      "file": "photography\\collections\\orientais\\oriental-01.png",
+      "size": [
+        921,
+        1708
+      ],
+      "note": "collection photography supplied for the landing"
+    },
+    {
+      "file": "photography\\collections\\orientais\\oriental-02.png",
+      "size": [
+        921,
+        1708
+      ],
+      "note": "collection photography supplied for the landing"
+    },
+    {
+      "file": "photography\\collections\\orientais\\oriental-03.png",
+      "size": [
+        911,
+        1726
+      ],
+      "note": "collection photography supplied for the landing"
+    },
+    {
+      "file": "photography\\collections\\orientais\\oriental-04.png",
+      "size": [
+        937,
+        1679
+      ],
+      "note": "collection photography supplied for the landing"
+    },
+    {
+      "file": "photography\\collections\\orientais\\oriental-05.png",
+      "size": [
+        1024,
+        1536
+      ],
+      "note": "collection photography supplied for the landing"
+    },
+    {
+      "file": "photography\\collections\\orientais\\oriental-06.png",
+      "size": [
+        1024,
+        1536
+      ],
+      "note": "collection photography supplied for the landing"
+    },
+    {
+      "file": "photography\\collections\\orientais\\oriental-07.png",
+      "size": [
+        1024,
+        1536
+      ],
+      "note": "collection photography supplied for the landing"
+    },
+    {
+      "file": "photography\\collections\\orientais\\oriental-08.png",
+      "size": [
+        1024,
+        1536
+      ],
+      "note": "collection photography supplied for the landing"
+    },
+    {
+      "file": "photography\\collections\\orientais\\oriental-09.png",
+      "size": [
+        1086,
+        1448
+      ],
+      "note": "collection photography supplied for the landing"
+    },
+    {
+      "file": "photography\\collections\\orientais\\oriental-10.png",
+      "size": [
+        1086,
+        1448
+      ],
+      "note": "collection photography supplied for the landing"
+    },
+    {
+      "file": "photography\\collections\\orientais\\oriental-11.png",
+      "size": [
+        1024,
+        1536
+      ],
+      "note": "collection photography supplied for the landing"
+    },
+    {
+      "file": "photography\\collections\\orientais\\oriental-12.png",
+      "size": [
+        1024,
+        1536
+      ],
+      "note": "collection photography supplied for the landing"
+    }
+  ]
+}
