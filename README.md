@@ -10,7 +10,7 @@ Identidade visual profissional construída a partir do manual 2026.
 
 ## Como abrir
 
-Abra `index.html` no browser, ou sirva a pasta:
+Abra `index.html` (a landing page) no browser, ou sirva a pasta:
 
 ```bash
 python -m http.server 4173
@@ -18,10 +18,19 @@ python -m http.server 4173
 
 Depois visite:
 
-- Brand board: http://localhost:4173/index.html
-- Landing page: http://localhost:4173/landing.html
+- Landing page: http://localhost:4173/index.html
+- Brand board: http://localhost:4173/brand.html
 - Instagram: http://localhost:4173/instagram.html
 - Assets para desenvolvimento: http://localhost:4173/dev-assets/index.html
+
+## Publicar no Render
+
+O site é publicado como Static Site a partir deste repositório, com a configuração em `render.yaml`:
+
+- Build Command: `python3 scripts/build-site.py`
+- Publish Directory: `dist`
+
+O script copia para `dist/` apenas a landing page e os ficheiros que ela usa. Cada `git push` para `main` volta a publicar o site.
 
 ## Assets para o developer
 

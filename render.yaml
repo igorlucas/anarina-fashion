@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: anarina-fashion
+    runtime: static
+    buildCommand: python3 scripts/build-site.py
+    staticPublishPath: dist
+    autoDeployTrigger: commit
