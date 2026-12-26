@@ -369,6 +369,9 @@
     .social-link img { width: 18px; height: 18px; }
     .social-link-gold { background: var(--champagne-gold); }
     .social-link-gold img { width: 20px; height: 20px; }
+    .cta-actions { flex-direction: row; }
+    .cta .social-link { width: 56px; height: 56px; }
+    .cta .social-link img { width: 28px; height: 28px; }
     footer.site {
       text-align: center;
       color: var(--soft-sand);
@@ -623,8 +626,12 @@
       <p class="muted" data-i18n="contactText">Fale connosco no WhatsApp e receba o seu orçamento. Fotos autorais das peças entram nesta área na versão final.</p>
     </div>
     <div class="cta-actions">
-      <a class="btn btn-gold" href="https://wa.me/351920128032" target="_blank" rel="noopener noreferrer"><img src="dev-assets/icons/svg/whatsapp-dark.svg" alt="" width="18" height="18" /><span data-i18n="ctaContact">Entrar em contacto</span></a>
-      <a class="btn btn-ghost" href="https://www.instagram.com/anarina.fashion/" target="_blank" rel="noopener noreferrer"><img src="dev-assets/icons/svg/instagram.svg" alt="" width="18" height="18" /><span>Instagram</span></a>
+      <a class="social-link social-link-gold" href="https://wa.me/351920128032" target="_blank" rel="noopener noreferrer" aria-label="Entrar em contacto pelo WhatsApp" data-i18n-aria="whatsappAria">
+        <img src="dev-assets/icons/svg/whatsapp-dark.svg" alt="" width="28" height="28" />
+      </a>
+      <a class="social-link" href="https://www.instagram.com/anarina.fashion/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" data-i18n-aria="instagramAria">
+        <img src="dev-assets/icons/svg/instagram.svg" alt="" width="28" height="28" />
+      </a>
     </div>
   </section>
 
